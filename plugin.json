@@ -1,0 +1,106 @@
+{
+  "id": "anysearch-tool",
+  "name": {
+    "zh-CN": "AnySearch 联网检索与正文提取",
+    "en-US": "AnySearch Web Search & Extract"
+  },
+  "version": "1.0.0",
+  "type": "tool",
+  "description": {
+    "zh-CN": "零配置实时联网检索 + 网页正文提取双工具，解决搜索摘要被误当全文的问题。",
+    "en-US": "Zero-config live web search plus full-page Markdown extraction for AI agents."
+  },
+  "author": "fengke930712-oss",
+  "entry": {
+    "backend": "main.py"
+  },
+  "sdk": {
+    "version": "1.0.0",
+    "capabilities": ["tools"]
+  },
+  "dependencies": ["httpx>=0.24.0"],
+  "qwenpaw_version": {
+    "min": "1.1.6"
+  },
+  "meta": {
+    "tools": [
+      {
+        "name": "anysearch_web_search",
+        "description": "实时联网检索，返回带标题、URL 与摘要的结果列表；摘要非正文，需再调用 anysearch_extract_page。",
+        "icon": "🔎",
+        "requires_config": false,
+        "config_fields": [
+          {
+            "name": "api_key",
+            "label": "AnySearch API Key（可选）",
+            "type": "password",
+            "required": false,
+            "placeholder": "留空即匿名访问",
+            "help": "可选。不填也能使用匿名限额；填写后可提高速率与每日配额。"
+          },
+          {
+            "name": "endpoint",
+            "label": "API Endpoint",
+            "type": "text",
+            "required": false,
+            "default": "https://api.anysearch.com",
+            "help": "AnySearch API 根地址，一般无需修改。"
+          },
+          {
+            "name": "timeout",
+            "label": "Request Timeout (seconds)",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "min": 5,
+            "max": 180,
+            "help": "单次请求超时秒数，默认 30。"
+          },
+          {
+            "name": "default_language",
+            "label": "Default Language（可选）",
+            "type": "text",
+            "required": false,
+            "placeholder": "zh-CN",
+            "help": "检索默认语言提示。"
+          },
+          {
+            "name": "default_zone",
+            "label": "Default Zone（可选）",
+            "type": "select",
+            "required": false,
+            "options": ["", "cn", "intl"],
+            "default": "",
+            "help": "检索区域提示：cn 或 intl。"
+          }
+        ]
+      },
+      {
+        "name": "anysearch_extract_page",
+        "description": "提取指定公开网页的完整 Markdown 正文与标题，用于研读检索结果中的原文。",
+        "icon": "📄",
+        "requires_config": false,
+        "config_fields": [
+          {
+            "name": "api_key",
+            "label": "AnySearch API Key（可选）",
+            "type": "password",
+            "required": false,
+            "placeholder": "留空即匿名访问",
+            "help": "可选。不填也能使用匿名限额；填写后可提高速率与每日配额。"
+          },
+          {
+            "name": "timeout",
+            "label": "Request Timeout (seconds)",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "min": 5,
+            "max": 180,
+            "help": "单次请求超时秒数，默认 30。"
+          }
+        ]
+      }
+    ]
+  }
+}
